@@ -1,15 +1,35 @@
 # claude-skills
 
-Two [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for Claude that turn a few-word request into a usable deliverable, with as few questions as possible. Written in English, they **reply in the user's language** (English, French, German…).
+Two [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for Claude that turn a few-word request into a usable deliverable, with as few questions as possible.
 
-## Contents
+## Why
 
-| Skill | Use it for | What it produces |
-|---|---|---|
-| [`software-scoping`](software-scoping/SKILL.md) | Creating, extending, migrating or auditing a software project (app, API, SaaS, long-lived script) | 0 to 5 A/B/C questions, then a 3-phase dossier on 24 items (functional, technical with test strategy, detailed design), export to `CLAUDE.md` + backlog + repo skeleton, then test-first implementation story by story |
-| [`guided-request`](guided-request/SKILL.md) | Emails, posts, summaries, analyses, plans, documents | Gauges complexity, asks only blocking questions, applies known preferences, gets large deliverables' outline approved, then produces and self-checks |
+Short prompts give vague results; long prompts take time to write. These skills sit in between: Claude asks only the questions that would change the result (as quick A/B/C choices), states sensible defaults for everything else, and checks its own output before delivering. They work in any language: the skills are written in English and reply in the language of the request.
 
-The two skills hand off to each other (software project ↔ general request).
+## The skills
+
+### [`software-scoping`](software-scoping/SKILL.md)
+
+A tech lead in a skill, for creating, extending, migrating or auditing a software project (app, API, SaaS, bot, long-lived script).
+
+- 0 to 5 A/B/C questions, depth scaled to project size (S / M / L).
+- A 3-phase dossier covering 24 items: functional (user stories, business rules), technical (architecture, security, CI/CD, test strategy, costs) and detailed design (domain model, API contracts, sequence diagrams).
+- Export to `CLAUDE.md`, backlog and repo skeleton, then test-first implementation story by story.
+- Evolution and audit modes for existing codebases, with `file:line` evidence.
+
+### [`guided-request`](guided-request/SKILL.md)
+
+For everyday deliverables: emails, posts, summaries, analyses, plans, documents, decisions.
+
+- Gauges complexity: simple requests are answered directly, complex ones get one round of questions plus an outline to approve.
+- Applies known preferences (tone, length, audience) without asking again.
+- Uses recent sources for facts that change, and self-checks before sending.
+
+The two skills hand off to each other: a software request in `guided-request` goes to `software-scoping`, and vice versa.
+
+## Who it's for
+
+Developers, freelancers and product people who use Claude daily and want structured, reliable output from short requests.
 
 ## Installation
 
@@ -31,25 +51,17 @@ Skills trigger automatically from the request, or explicitly with `/software-sco
 
 ```text
 > build a booking app for my padel club
-→ 4 A/B/C questions, functional phase (user stories, business rules), approve with `ok`,
+→ 4 A/B/C questions, functional phase, approve with `ok`,
   then technical and design phases, ending with `Coverage: 24/24`.
 
-> audite mon repo
-→ (in French) 24-item table with `file:line` evidence, top 5 actions.
+> audit my repo
+→ 24-item table with `file:line` evidence, top 5 actions.
 
 > reply to an angry customer
 → 1 question (the complaint), or `go` for a template right away.
 ```
 
-Shared shortcuts: `ok` = recommended choices ⭐, `go` = produce without questions.
-
-## En français
-
-Les skills sont rédigés en anglais mais répondent en français si la demande est en français (libellés et raccourcis traduits, vouvoiement par défaut pour les mails).
-
-## Status
-
-✅ Used daily (v1, successor of the French-only `cadrage-logiciel` v6 and `demande-guidee` v5). Feedback welcome via issues.
+Shortcuts: `ok` = accept the recommended choices ⭐, `go` = produce right away without questions.
 
 ## License
 
