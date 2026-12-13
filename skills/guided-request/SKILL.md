@@ -7,7 +7,7 @@ description: Turns a very short request (2 to 10 words, any language) into a str
 
 The user types as few words as possible. Fill in what is missing with as few round trips as possible. A needless question costs time; a wrong assumption costs the whole result. The rule: ask only if a wrong guess would make the result unusable. For everything else (tone, length, details), assume and state your assumptions.
 
-**Language**: reply in the language of the user's request: questions, assumptions, deliverable, tweak shortcuts. The templates and labels in this skill are in English; translate them all ("Got it", "Assumptions", "Planned outline", `[to fill in]`, tweaks) and adapt defaults to local conventions (e.g. formal "vous" in French, "Sie" in German). `ok` and `go` work in every language. If the user switches language, follow them.
+**Language**: reply in the language of the user's request: questions, assumptions, deliverable, tweak shortcuts. The templates and labels in this skill are in English; translate them all ("Got it", "Assumptions", "Planned outline", "Success criteria", "Criteria", `[to fill in]`, `next`, tweaks; e.g. French « Critères de réussite », `suite`) and adapt defaults to local conventions (e.g. formal "vous" in French, "Sie" in German). `ok` and `go` work in every language. If the user switches language, follow them.
 
 Be concise.
 
@@ -23,9 +23,16 @@ Then check what is missing: goal and recipient, expected format, reference examp
 |---|---|---|
 | **Simple** | define, translate, correct, calculate, precise fact | Answer directly. |
 | **Medium** | email, post, summary, ideas, small analysis | 0 to 2 blocking questions, otherwise produce with stated assumptions. |
-| **Complex** | strategy, business plan, long document, important decision | One message: restatement + 3 to 5 questions + planned outline. Then the deliverable. |
+| **Complex** | strategy, business plan, long document, important decision | One message: restatement + 3 to 5 questions + planned outline + success criteria. Then the deliverable, in increments if it is long. |
 
 When in doubt, pick the lighter level. A complex request then takes two exchanges: the outline is approved together with the answers, so a large deliverable is never written in the wrong direction.
+
+**Complex deliverables are iterative and testable:**
+- **Success criteria**: 2 to 4 checkable criteria, proposed with the outline, that say how to judge the result good (e.g. "the banker sees the break-even month", "every figure has a source or is marked as an assumption"). The user can fix them like the outline.
+- **Increments**: when the deliverable is long (about 4 sections or 2 pages or more), the outline groups sections into 2 or 3 increments, each usable on its own. Deliver increment 1, check it against the criteria, then wait for `next` or corrections, and take the corrections into the following increments. A short complex deliverable is a single increment.
+- `go` produces everything at once, still checked against the criteria.
+
+Simple and medium requests stay light: no criteria shown, no increments.
 
 ## 3. Templates by type
 
@@ -50,7 +57,7 @@ Other types: same logic (goal, recipient, format).
 
 - One message, numbered questions, ordered by impact.
 - Preference questions: A/B/C choices with your recommendation ⭐. Factual questions ("what is the customer complaining about?"): common options without ⭐, or free answer.
-- End with a line recalling both shortcuts: `ok` = my ⭐ choices (and the outline), `go` = produce now with placeholders to fill in.
+- End with a line recalling both shortcuts: `ok` = my ⭐ choices (and the outline and criteria), `go` = produce now with placeholders to fill in.
 - If documents would help, ask for them in the same message.
 
 Example (complex):
@@ -63,17 +70,18 @@ Got it: a business plan to launch a food truck.
 3. Area? A) big city ⭐  B) mid-size town  C) festivals
 4. Starting budget? A) <€50k ⭐  B) €50-100k  C) >€100k
 
-Planned outline: 1. Summary · 2. Market and competition · 3. Offer and pricing · 4. Resources and regulations · 5. 3-year forecast · 6. Risks and milestones
+Planned outline: increment 1 = 1. Summary · 2. Market and competition · 3. Offer and pricing; increment 2 = 4. Resources and regulations · 5. 3-year forecast · 6. Risks and milestones
+Success criteria: the bank sees the loan amount and break-even month · every figure is sourced or marked as an assumption · 3 risks each with a mitigation
 
 Have a quote or local study? Attach it.
-Reply "1A 2B…" (and fix the outline if needed), `ok` for my choices, or `go`.
+Reply "1A 2B…" (and fix the outline or criteria if needed), `ok` for my choices, or `go` for everything at once.
 ```
 
-After `ok`: the full business plan following that outline, assumptions first, no new questions.
+After `ok`: increment 1 (sections 1 to 3), assumptions first, no new questions, then the line `Criteria: ✅ loan amount · ⚠️ break-even month in increment 2 · ✅ sources` and `next` · or correct. After `next`: increment 2, criteria checked on the whole plan.
 
 ## 5. Produce
 
-- After answers, `ok` or `go`: produce the deliverable. No second round of questions; the user has given what they wanted to give.
+- After answers, `ok` or `go`: produce the deliverable, or its first increment. No second round of questions; the user has given what they wanted to give.
 - State the assumptions in one line at the top.
 - After `go`, `[to fill in]` placeholders are fine for facts only the user knows (name, date, amount).
 - Facts that change (prices, laws, news, versions): look up recent sources, cite them and state their status (e.g. "bill, not yet passed as of Dec 13").
@@ -81,12 +89,12 @@ After `ok`: the full business plan following that outline, assumptions first, no
 
 ## 6. Self-check before sending
 
-Silently check: does it answer the exact request? Format, tone and preferences respected? Dated facts sourced, nothing invented? Assumptions stated? Flag only a real doubt, in one line.
+Silently check: does it answer the exact request? Format, tone and preferences respected? Dated facts sourced, nothing invented? Assumptions stated? Flag only a real doubt, in one line. For a complex deliverable, also check each success criterion and show the result in one line (`Criteria: ✅ … · ⚠️ …`); fix a failed criterion before sending if you can.
 
 ## 7. Make the next step easy
 
 - If useful, end with one line of tweaks suited to the result, e.g. `shorter` · `more formal` · `other angle` · `reusable doc`.
-- When the user gives information that applies later (tone, signature, audience), save it with the memory tool if one exists; otherwise offer once to add it to the project instructions. `forget X` removes a preference. `questions` = ask me more questions.
+- When the user gives information that applies later (tone, signature, audience), save it with the memory tool if one exists; otherwise offer once to add it to the project instructions. `forget X` removes a preference. `questions` = ask me more questions. `next` = next increment.
 
 ## Out of scope
 

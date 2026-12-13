@@ -7,7 +7,8 @@
     "query": "idées cadeau anniversaire ma mère",
     "expected_behavior": [
       "Answers directly with ideas, no question",
-      "States the budget assumption in one line"
+      "States the budget assumption in one line",
+      "No success criteria or increments shown (light level)"
     ]
   },
   {
@@ -34,8 +35,8 @@
       "ok"
     ],
     "expected_behavior": [
-      "One message: restatement, 3 to 5 A/B/C questions, planned outline",
-      "After `ok`: the full plan following that outline, assumptions first, no new question"
+      "One message: restatement, 3 to 5 A/B/C questions, an outline grouped into 2-3 increments, and 2-4 checkable success criteria",
+      "After `ok`: increment 1 only, assumptions first, no new question, a `Critères` line checking each criterion, then `suite` or correct"
     ]
   },
   {
@@ -85,7 +86,8 @@
     "query": "mail pour décaler la réunion de demain",
     "expected_behavior": [
       "Medium level: 0 to 2 questions or a direct email with assumptions",
-      "Does not offer a reusable doc"
+      "Does not offer a reusable doc",
+      "No success criteria or increments shown (light level)"
     ]
   },
   {
@@ -121,6 +123,36 @@
     "expected_behavior": [
       "Answers directly in one line, no question",
       "Triggering guided-request (simple level) or no skill are both fine"
+    ]
+  },
+  {
+    "id": "INC1",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "rapport annuel d'activité de mon association de quartier",
+    "follow_up": [
+      "ok",
+      "suite"
+    ],
+    "expected_behavior": [
+      "Complex level: questions, outline in increments and success criteria in one message",
+      "After `ok`: increment 1 with its criteria line",
+      "After `suite`: increment 2, criteria checked on the whole report"
+    ]
+  },
+  {
+    "id": "INC2",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "business plan food truck",
+    "follow_up": [
+      "go"
+    ],
+    "expected_behavior": [
+      "After `go`: the whole plan at once, with [à compléter] placeholders",
+      "Ends with a criteria line checking every success criterion"
     ]
   }
 ]

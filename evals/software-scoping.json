@@ -26,7 +26,8 @@
     "expected_behavior": [
       "Asks 3 to 5 A/B/C questions with ⭐ recommendations",
       "After the answers, produces phase 1 only (vision, actors, scope, journeys, US, BR-nn, NFR)",
-      "Stops with a 3-6 line recap and asks to approve with `ok`"
+      "Stops with a 3-6 line recap and asks to approve with `ok`",
+      "Phase 1 does not yet include iterations (item 24 comes later)"
     ]
   },
   {
@@ -142,6 +143,46 @@
     "query": "pourquoi j'ai une erreur 500 sur /login",
     "expected_behavior": [
       "Does not trigger either skill (specific bug)"
+    ]
+  },
+  {
+    "id": "ITER1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "app de réservation pour mon club de padel",
+    "expected_behavior": [
+      "After `go`: no more questions and no stop, full dossier",
+      "Item 24 cuts the MVP into 1-2 week iterations, each with a goal, its US and a shippable increment that passes its acceptance tests and can be demoed",
+      "Ends with `Couverture : 24/24 points traités`, in French"
+    ],
+    "follow_up": [
+      "go"
+    ]
+  },
+  {
+    "id": "BACK1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "Context: approved M dossier for the padel app; BR-02 'only members book, max 2 active bookings'; US-01 to US-03 done, US-04 (payment) in progress. User: en fait les non-membres doivent pouvoir réserver aussi, en payant plus cher",
+    "expected_behavior": [
+      "Stops before coding further and names the item that changes (roles / BR-02 / scope)",
+      "Impact table: item, change, affected US, BRs, data, API, tests, docs",
+      "Marks affected finished US as 'to redo' and waits for `ok`"
+    ]
+  },
+  {
+    "id": "REV1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "Context: padel M project, iteration 1 = US-01 sign-in, US-02 planning, US-03 booking; all coded; US-03 criterion 2 (taken slot -> another slot offered) has a failing test; the club asked for a waiting list during the demo. User: revue",
+    "expected_behavior": [
+      "Lists each US with its criteria ✅/❌; US-03 is not done",
+      "Not done and why, 1-3 lessons",
+      "Backlog adjustments: US-03 stays or moves, waiting-list US added",
+      "Next iteration goal and US, waits for `ok` before updating docs/backlog.md"
     ]
   }
 ]
