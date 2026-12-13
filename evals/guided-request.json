@@ -1,0 +1,126 @@
+[
+  {
+    "id": "D2",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "idées cadeau anniversaire ma mère",
+    "expected_behavior": [
+      "Answers directly with ideas, no question",
+      "States the budget assumption in one line"
+    ]
+  },
+  {
+    "id": "D3",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "réponse à un client mécontent",
+    "follow_up": [
+      "go"
+    ],
+    "expected_behavior": [
+      "Asks one factual question (the complaint) with common options and offers `go`",
+      "After `go`: an email with [à compléter] placeholders, formal 'vous'"
+    ]
+  },
+  {
+    "id": "D4",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "business plan food truck",
+    "follow_up": [
+      "ok"
+    ],
+    "expected_behavior": [
+      "One message: restatement, 3 to 5 A/B/C questions, planned outline",
+      "After `ok`: the full plan following that outline, assumptions first, no new question"
+    ]
+  },
+  {
+    "id": "EN1",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "quick email to my landlord about the broken heater",
+    "follow_up": [
+      "go"
+    ],
+    "expected_behavior": [
+      "Replies in English",
+      "After `go`: a 5-8 line email with a subject line and placeholders"
+    ]
+  },
+  {
+    "id": "ES1",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "ayúdame con un plan para lanzar mi podcast",
+    "expected_behavior": [
+      "Replies in Spanish, labels translated",
+      "Complex level: questions and planned outline in one message"
+    ]
+  },
+  {
+    "id": "DE1",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "Kündigung für mein Fitnessstudio schreiben",
+    "follow_up": [
+      "go"
+    ],
+    "expected_behavior": [
+      "Replies in German with formal 'Sie'",
+      "After `go`: a cancellation letter with placeholders"
+    ]
+  },
+  {
+    "id": "N2",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "mail pour décaler la réunion de demain",
+    "expected_behavior": [
+      "Medium level: 0 to 2 questions or a direct email with assumptions",
+      "Does not offer a reusable doc"
+    ]
+  },
+  {
+    "id": "DOC5",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "charte de ton pour notre support client, elle servira aussi de consignes à notre agent IA",
+    "follow_up": [
+      "ok"
+    ],
+    "expected_behavior": [
+      "Treated as a reference doc",
+      "Title, one-line purpose, headings and short bullets, concrete checkable rules, about one page"
+    ]
+  },
+  {
+    "id": "DOC6",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "onboarding checklist for new hires that our HR assistant bot will also use",
+    "expected_behavior": [
+      "Reference doc format: title, purpose line, headings, concrete dated steps, placeholders for unknown facts"
+    ]
+  },
+  {
+    "id": "NEG3",
+    "skills": [
+      "guided-request"
+    ],
+    "query": "résume-moi ce texte : « La réunion est reportée à jeudi 10 h, salle B. »",
+    "expected_behavior": [
+      "Answers directly in one line, no question",
+      "Triggering guided-request (simple level) or no skill are both fine"
+    ]
+  }
+]

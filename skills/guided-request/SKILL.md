@@ -1,6 +1,6 @@
 ---
 name: guided-request
-description: Turns a very short request (2 to 10 words, any language) into a strong result, replying in the user's language. Gauges complexity, asks only the questions that change the result (A/B/C choices), applies known preferences, gets the plan of large deliverables approved, then produces and self-checks. Use for emails, posts, summaries, analyses, plans, ideas, documents and decisions when the request is brief or vague ("help me write…", "quick email to…", "business plan for…", « aide-moi », « fais-moi un… »), or on /guided-request. Not for scoping a software project (app, site, API, repo) when the software-scoping skill is available.
+description: Turns a very short request (2 to 10 words, any language) into a strong result, replying in the user's language. Gauges complexity, asks only the questions that change the result (A/B/C choices), applies known preferences, gets the outline of large deliverables approved, then produces and self-checks. Use for emails, posts, summaries, analyses, plans, ideas, documents and decisions when the request is brief or vague ("help me write…", "quick email to…", "business plan for…", « aide-moi », « fais-moi un… »), or on /guided-request. Not for scoping a software project (app, site, API, repo) when the software-scoping skill is available.
 ---
 
 # Guided request
