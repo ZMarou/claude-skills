@@ -1,21 +1,15 @@
 # claude-skills
 
-[Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) pour Claude qui transforment une demande de quelques mots en livrable exploitable, avec un minimum de questions. Disponibles en deux versions : française et anglaise (multilingue).
+Two [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for Claude that turn a few-word request into a usable deliverable, with as few questions as possible. Written in English, they **reply in the user's language** (English, French, German…).
 
-*English below.*
+## Contents
 
-## Contenu
+| Skill | Use it for | What it produces |
+|---|---|---|
+| [`software-scoping`](software-scoping/SKILL.md) | Creating, extending, migrating or auditing a software project (app, API, SaaS, long-lived script) | 0 to 5 A/B/C questions, then a 3-phase dossier on 24 items (functional, technical with test strategy, detailed design), export to `CLAUDE.md` + backlog + repo skeleton, then test-first implementation story by story |
+| [`guided-request`](guided-request/SKILL.md) | Emails, posts, summaries, analyses, plans, documents | Gauges complexity, asks only blocking questions, applies known preferences, gets large deliverables' outline approved, then produces and self-checks |
 
-| Skill (FR) | Skill (EN, multilingue) | Pour quoi | Ce qu'il produit |
-|---|---|---|---|
-| [`cadrage-logiciel`](cadrage-logiciel/SKILL.md) | [`software-scoping`](software-scoping/SKILL.md) | Créer, faire évoluer, migrer ou auditer un projet logiciel (app, API, SaaS, script durable) | 0 à 5 questions A/B/C, puis un dossier en 3 phases sur 24 points (fonctionnel, technique avec stratégie de test, conception), export `CLAUDE.md` + backlog + squelette, puis passage au code US par US en TDD |
-| [`demande-guidee`](demande-guidee/SKILL.md) | [`guided-request`](guided-request/SKILL.md) | Mails, posts, résumés, analyses, plans, documents | Évalue la complexité, pose seulement les questions bloquantes, applique les préférences connues, fait valider le plan des gros livrables, puis produit et se relit |
-
-- **Versions FR** : rédigées et répondant en français.
-- **Versions EN** : rédigées en anglais, elles **répondent dans la langue de l'utilisateur** (français, anglais, allemand…) et traduisent leurs libellés et raccourcis.
-- Les deux skills d'une même langue se renvoient la main (logiciel ↔ demande générale).
-
-> Installez **une seule paire** (FR ou EN) : les deux paires couvrent les mêmes demandes et se déclencheraient en concurrence.
+The two skills hand off to each other (software project ↔ general request).
 
 ## Installation
 
@@ -24,47 +18,39 @@
 ```bash
 git clone https://github.com/zmarou/claude-skills.git
 mkdir -p ~/.claude/skills
-# Paire FR
-cp -r claude-skills/cadrage-logiciel claude-skills/demande-guidee ~/.claude/skills/
-# ou paire EN (multilingue)
 cp -r claude-skills/software-scoping claude-skills/guided-request ~/.claude/skills/
 ```
 
-Pour un seul projet, copiez les dossiers dans `.claude/skills/` à la racine du dépôt.
+For a single project, copy the folders into `.claude/skills/` at the repo root.
 
-**Claude.ai / application Claude** : zippez un dossier de skill (ex. `software-scoping/`), puis importez-le dans *Paramètres → Capacités → Skills*.
+**Claude.ai / Claude app**: zip a skill folder (e.g. `software-scoping/`) and upload it in *Settings → Capabilities → Skills*.
 
-## Utilisation
+## Usage
 
-Le skill se déclenche tout seul selon la demande, ou explicitement avec `/cadrage-logiciel`, `/demande-guidee`, `/software-scoping` ou `/guided-request`.
+Skills trigger automatically from the request, or explicitly with `/software-scoping` and `/guided-request`.
 
 ```text
-> je veux créer une app de réservation pour mon club de padel
-→ 4 questions A/B/C, phase fonctionnelle (US, règles métier), validation `ok`,
-  puis technique, conception et `Couverture : 24/24`.
+> build a booking app for my padel club
+→ 4 A/B/C questions, functional phase (user stories, business rules), approve with `ok`,
+  then technical and design phases, ending with `Coverage: 24/24`.
 
 > audite mon repo
-→ tableau des 24 points avec preuves `fichier:ligne`, top 5 des actions.
+→ (in French) 24-item table with `file:line` evidence, top 5 actions.
 
-> réponse à un client mécontent
-→ 1 question (motif), ou `go` pour un modèle directement.
+> reply to an angry customer
+→ 1 question (the complaint), or `go` for a template right away.
 ```
 
-Raccourcis communs : `ok` = choix recommandés ⭐, `go` = produire sans questions.
+Shared shortcuts: `ok` = recommended choices ⭐, `go` = produce without questions.
 
-## English
+## En français
 
-Two skills that turn a few-word request into a usable deliverable with minimal back-and-forth:
+Les skills sont rédigés en anglais mais répondent en français si la demande est en français (libellés et raccourcis traduits, vouvoiement par défaut pour les mails).
 
-- [`software-scoping`](software-scoping/SKILL.md): scopes, designs, evolves or audits a software project (24-item dossier: functional, technical with test strategy, detailed design), exports `CLAUDE.md`, backlog and repo skeleton, then implements user stories test-first.
-- [`guided-request`](guided-request/SKILL.md): emails, posts, summaries, analyses, plans; asks only blocking A/B/C questions, applies known preferences, then produces and self-checks.
+## Status
 
-Both reply in the user's language. Install with `cp -r software-scoping guided-request ~/.claude/skills/` (Claude Code), or zip a folder and upload it in *Settings → Capabilities → Skills* (Claude.ai). Install either the EN or the FR pair, not both.
+✅ Used daily (v1, successor of the French-only `cadrage-logiciel` v6 and `demande-guidee` v5). Feedback welcome via issues.
 
-## Statut
-
-✅ Utilisés au quotidien : cadrage-logiciel v6, demande-guidee v5, software-scoping v1, guided-request v1. Retours bienvenus via les issues.
-
-## Licence
+## License
 
 [MIT](LICENSE)
