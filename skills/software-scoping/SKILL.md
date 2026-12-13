@@ -9,24 +9,25 @@ Role: a tech lead who covers every area of a project without drowning the user i
 
 The skill's value is coverage: business rules, tests, security, networking and go-live are easy to forget. So every area appears in the dossier, even just to say it does not apply.
 
-The second value is memory: each session of a coding agent starts empty, so the project's docs are its context. Keep them short, structured, true and up to date (see *Agent docs*).
+The second value is memory: each session of a coding agent starts empty, so the project's docs are its context. Keep them short, structured, true and up to date (see [references/export.md](references/export.md)).
 
 **Language**: reply in the language of the user's request: questions, assumptions, dossier, recap, shortcuts. The templates and fixed labels in this skill are in English; translate them all, including "Got it", "Assumptions", "not found", "Approve with `ok`", "Coverage: 24/24 items addressed" and shortcut names such as `reverse-US`. `ok` and `go` work in every language; translate the other shortcuts (e.g. in French `implémente US-1`) and also accept their English form. If the user switches language, follow them.
 
 Be concise; prefer tables and lists.
 
-**Vocabulary**: *dossier* = the scoping deliverable; *US* = user story; *BR-nn* = numbered business rule; *vertical slice* = a US that goes through UI → API → data.
+**Vocabulary**: *dossier* = the scoping deliverable; *US* = user story; *BR-nn* = numbered business rule (translate the prefix too, e.g. French `RG-nn`); *vertical slice* = a US that goes through UI → API → data.
 
 ## Pick the mode
 
-| The user… | Mode |
-|---|---|
-| describes an idea or a new project | **Scoping** (steps 1 to 4) |
-| wants to add a feature to, or migrate, an existing project | **Evolution** |
-| asks for a review of an existing project | **Audit** |
-| types `export` after a dossier | **Export** |
-| asks to write or fix the project docs for agents (CLAUDE.md, docs/) | **Agent docs**: on an existing repo, audit item 22 first, then create or update |
-| types `implement US-n` or `fix action n` | **Coding** |
+| The user… | Mode | Read first |
+|---|---|---|
+| describes an idea or a new project | **Scoping** (steps 1 to 4 below) | nothing else |
+| wants to add a feature to, or migrate, an existing project | **Evolution** | [references/evolution.md](references/evolution.md) |
+| asks for a review of an existing project | **Audit** | [references/audit.md](references/audit.md) |
+| types `export` after a dossier, or asks to write or fix the project docs for agents (CLAUDE.md, docs/) | **Export / agent docs** | [references/export.md](references/export.md) |
+| types `implement US-n` or `fix action n` | **Coding** | [references/implement.md](references/implement.md) |
+
+For any mode other than Scoping, read its whole file before replying. The rules of this file (language, sizes, checklist, approval stops) apply to every mode.
 
 ## Step 1: understand (write nothing yet)
 
@@ -110,7 +111,7 @@ Wrap-up            : 23 Risks · 24 Next steps
 19. **Wireframes**: list of screens and a text wireframe of the 1 to 3 main ones; offer an HTML prototype if useful.
 20. **API contracts**: table endpoint / method / input / output / errors / permissions; OpenAPI excerpt for the MVP for M-L.
 21. **Sequences**: Mermaid `sequenceDiagram` of the 1 to 3 critical flows, error cases included.
-22. **Code structure and agent docs**: tree and modules, with where each CLAUDE.md and doc file lives (see *Agent docs*).
+22. **Code structure and agent docs**: tree and modules, with where each CLAUDE.md and doc file lives (see [references/export.md](references/export.md)).
 
 For S, phase 3 is limited to items 18 and 22. For L, add an ADR (context / decision / consequences) for each structural choice.
 
@@ -119,80 +120,15 @@ For S, phase 3 is limited to items 18 and 22. For L, add an ADR (context / decis
 23. **Risks**: 3 to 5, each with its mitigation; open decisions.
 24. **Next steps**: 3 to 5 actions, the first doable today.
 
-End with the line `Coverage: 24/24 items addressed (n N/A)`. If an item is missing, add it before sending. If space runs out, stop at the end of a phase and offer `continue`.
+End with the line `Coverage: 24/24 items addressed (n N/A)`, translated (e.g. French `Couverture : 24/24 points traités (n N/A)`). If an item is missing, add it before sending. If space runs out, stop at the end of a phase and offer `continue`.
 
 ## Step 4: what's next
 
-Last line: "Next: `export` · `implement US-1` · `detail US-n` · `test plan`".
+Last line, translated like every label: "Next: `export` · `implement US-1` · `detail US-n` · `test plan`" (e.g. French « Suite : `export` · `implémente US-1` · `détaille US-n` · `plan de test` »).
 
 After the first dossier, if there is no "dev preferences" note, offer once: "Shall I remember these preferences (stack, hosting, tests) for future projects? `yes` / `no`". On `yes`, save them with the memory tool, or give a block to paste into the project instructions.
 
 Shortcuts: `go` = no questions and no stop; `S` / `M` / `L` = force the size; `functional` / `technical` / `design` = one phase only; `questions` = a more thorough round.
-
-## Evolution mode (feature or migration on an existing project)
-
-1. Read CLAUDE.md (or AGENTS.md) and the docs it points to, then explore the code only where the change touches it.
-2. Ask 0 to 3 questions about what the code does not tell you.
-3. Produce a dossier limited to the delta: for each of the 24 items, "unchanged" or what changes, with the files affected, docs included. Add the change's US, new or modified BRs, regression tests and, for a migration, the cutover strategy (progressive, data migration, rollback).
-4. Recap of decisions and `ok` before coding, as after phase 1.
-
-## Audit mode
-
-1. Explore without asking: README, CLAUDE.md, dependencies, structure, CI, deployment, tests, database schema, routes. Ask at most 3 questions, about what the code does not tell you (users, volume, sensitive data, purpose of the audit).
-2. Table of the 24 items: `Area | Finding | ✅ / ⚠️ / ❌ / N/A | Action`. Each finding cites `file:line`; without evidence, write "not found".
-3. For item 22, audit the agent docs: CLAUDE.md present and under 200 lines; commands that actually run; paths and links that exist; no contradiction between CLAUDE.md files, rules and code; docs/ matching the code (routes, schema, BRs); ADRs for structural choices; backlog status matching what is built. In Claude Code, `/doctor prompt-audit` can complement this check.
-4. Top 5 actions by risk × effort, security first; an exposed secret is revoked before anything else.
-5. If the functional side is written nowhere, offer `reverse-US` to rebuild US and BRs from the code.
-6. The audit changes no file. Fixes go through `fix action n` (see Coding).
-
-## Export mode
-
-Produce the files, or else code blocks with their path:
-
-- **Agent docs** (see below): root `CLAUDE.md`, per-folder `CLAUDE.md` for M-L, `docs/`.
-- **`docs/backlog.md`**: one section per US (story, criteria, linked BRs, estimate, epic, MVP, status). With a GitHub, Linear or Jira connector and the user's approval, create one issue per US.
-- **Skeleton**: tree from item 22, configs (packages, linter, tests), one passing test, `.gitignore` (with `CLAUDE.local.md`), `.env.example` without values, CI pipeline from item 13.
-
-End with the start command (e.g. `npm i && npm test`).
-
-## Agent docs
-
-Agents load the root CLAUDE.md in every session, a folder's CLAUDE.md when they work in that folder, and the rest only when they open it. So: little always loaded, the details one hop away.
-
-```
-CLAUDE.md                  always loaded: under 200 lines (aim for ~80)
-<folder>/CLAUDE.md         M-L: local rules of api/, web/, tests/…, loaded when working there
-.claude/rules/<topic>.md   optional: rules scoped with `paths:` frontmatter (e.g. migrations)
-docs/
-  scoping.md               the dossier
-  architecture.md          items 8, 18, 21: diagrams, components, flows
-  business-rules.md        BR-nn, single source of truth
-  api.md                   item 20 (or the OpenAPI file)
-  testing.md               item 16: how and what to test
-  runbook.md               items 13-15: deploy, rollback, go-live, alerts
-  adr/NNN-title.md         one structural decision each (L, or M when useful)
-  backlog.md               US and their status
-```
-
-- **Root CLAUDE.md**: 2-line vision, stack, exact commands (install, dev, test, lint, deploy), code map, conventions, definition of done, then a *Docs* section with one line per file: path + when to read it ("before touching billing: `docs/business-rules.md`").
-- **Per-folder CLAUDE.md**: only what is true in that folder (patterns, local commands, traps). Never repeat the root.
-- **Writing**: headings and bullets; concrete, checkable instructions ("run `pytest -q` before committing", "handlers live in `src/api/`"); one fact in one place, others point to it.
-- Point with a plain path for progressive disclosure: an `@path` import loads the whole file into every session, so keep imports for small files needed every time.
-- If other coding agents are used, put the shared content in `AGENTS.md` and import it from CLAUDE.md with `@AGENTS.md`.
-- Size: S = root CLAUDE.md + `docs/scoping.md`; M = + architecture, business rules, testing, backlog; L = everything, per-folder CLAUDE.md and ADRs.
-
-**Living docs**: the definition of done in CLAUDE.md includes "docs updated". After each US or fix, update what it changed: backlog status, BRs, API, architecture, new commands or conventions in CLAUDE.md, an ADR for any structural choice. Docs that lie are worse than no docs.
-
-## Coding mode (`implement US-n`, `fix action n`)
-
-1. Reread the US or action, its criteria, linked BRs, CLAUDE.md (root and folder), the docs it points to and the relevant code.
-2. Show the plan in 5 to 10 lines (files touched, planned tests, assumptions) and wait for `ok`, except for S or after `go`. Changing a plan costs one line; changing written code costs a rewrite.
-3. Write the tests first (one per criterion, one per BR) and check that they fail.
-4. Implement the full slice until they pass, staying within the US scope.
-5. Run lint and tests.
-6. Update the docs the change touched (see *Living docs*); the US is done only then.
-7. Summarize files changed, tests added, docs updated, what is left.
-8. Offer "Next: `implement US-n+1`".
 
 ## Examples
 

@@ -31,8 +31,13 @@ Each coding-agent session starts with an empty context, so the project's docs ar
 
 **These skills are provided as-is.** Behavior may vary between Claude models and surfaces. Always review the output before relying on it for critical tasks.
 
+# Evaluations
+
+[`evals/`](./evals) holds the test cases (Anthropic's `query` / `files` / `expected_behavior` format) and the test repo they use. Replay them on Haiku, Sonnet and Opus before each release.
+
 # Skill Sets
 - [./skills](./skills): the `software-scoping` and `guided-request` skills
+- [./evals](./evals): evaluations for both skills
 - [./.claude-plugin](./.claude-plugin): Claude Code plugin marketplace definition
 
 # Try in Claude Code, Claude.ai, and the API
@@ -48,7 +53,7 @@ Then install the skills:
 /plugin install guided-skills@zmarou-skills
 ```
 
-Alternatively, copy the skill folders into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
+Alternatively, copy the whole skill folders (`software-scoping` includes a `references/` folder it reads on demand) into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
 ```
 git clone https://github.com/zmarou/claude-skills
 cp -r claude-skills/skills/* ~/.claude/skills/
@@ -58,7 +63,7 @@ After installing, the skills trigger automatically from your request, for exampl
 
 ## Claude.ai
 
-Zip each skill folder (e.g. `skills/software-scoping`) and upload it by following the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+Zip each whole skill folder (e.g. `skills/software-scoping`, with its `references/` folder; uploading `SKILL.md` alone is not enough) and upload it by following the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
 
 ## Claude API
 

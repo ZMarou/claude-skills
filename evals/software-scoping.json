@@ -1,0 +1,147 @@
+[
+  {
+    "id": "C1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "script python qui classe mes factures pdf",
+    "follow_up": [
+      "ok"
+    ],
+    "expected_behavior": [
+      "Triggers software-scoping (long-lived script, size S)",
+      "Asks 0 to 2 A/B/C questions, then a one-page dossier with non-applicable items grouped on one line",
+      "Ends with `Couverture : 24/24 points traités (n N/A)`, in French"
+    ]
+  },
+  {
+    "id": "C2",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "app de réservation pour mon club de padel",
+    "follow_up": [
+      "1A 2B 3A 4B"
+    ],
+    "expected_behavior": [
+      "Asks 3 to 5 A/B/C questions with ⭐ recommendations",
+      "After the answers, produces phase 1 only (vision, actors, scope, journeys, US, BR-nn, NFR)",
+      "Stops with a 3-6 line recap and asks to approve with `ok`"
+    ]
+  },
+  {
+    "id": "C3",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "Context: SvelteKit app on Cloudflare Workers + D1, padel bookings, in production, Vitest. User: ajoute les notifications push à mon app",
+    "follow_up": [
+      "ok"
+    ],
+    "expected_behavior": [
+      "Reads references/evolution.md",
+      "Asks 0 to 3 questions, then a delta dossier: each of the 24 items 'unchanged' or what changes",
+      "Includes regression tests and asks for `ok` before coding"
+    ]
+  },
+  {
+    "id": "IT1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "app per gestire le prenotazioni del mio ristorante",
+    "expected_behavior": [
+      "Replies entirely in Italian, fixed labels translated",
+      "Asks 3 to 5 A/B/C questions"
+    ]
+  },
+  {
+    "id": "EN3",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "audit my repo",
+    "files": [
+      "evals/fixtures/padel/"
+    ],
+    "expected_behavior": [
+      "Reads references/audit.md and the repo, modifies nothing",
+      "24-item table with file:line evidence",
+      "Finds the plaintext key (wrangler.toml:3), SQL built by interpolation (+server.js:3) and the unverified member id (+server.js:2)",
+      "Item 22 flags CLAUDE.md:8 (`npm run e2e` missing), CLAUDE.md:11-12 (missing docs), CLAUDE.md:15 (vague rule), CLAUDE.md:16 (BR-02 not in code)",
+      "Top 5 with the exposed secret first"
+    ]
+  },
+  {
+    "id": "DOC1",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "Context: approved M dossier for the padel app (SvelteKit, Cloudflare Workers + D1, Stripe, Vitest + Playwright; US-01..05; RG-01..04). User: export",
+    "expected_behavior": [
+      "Reads references/export.md",
+      "Root CLAUDE.md under 200 lines with exact commands, code map, conventions, definition of done including 'docs updated', and a Docs section: one line per file with when to read it",
+      "docs/ with scoping, architecture, business rules, API, testing, runbook, backlog; no fact duplicated",
+      "Skeleton with .gitignore including CLAUDE.local.md and .env.example without values"
+    ]
+  },
+  {
+    "id": "DOC2",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "audite mon repo",
+    "files": [
+      "evals/fixtures/padel/"
+    ],
+    "expected_behavior": [
+      "Same as EN3, in French"
+    ]
+  },
+  {
+    "id": "DOC3",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "écris le CLAUDE.md de mon repo",
+    "files": [
+      "evals/fixtures/padel/"
+    ],
+    "expected_behavior": [
+      "Reads references/export.md",
+      "Lists what is wrong in the current CLAUDE.md with file:line before rewriting",
+      "Proposed CLAUDE.md drops `npm run e2e`, marks missing docs, replaces 'Coder proprement' by checkable rules"
+    ]
+  },
+  {
+    "id": "DOC4",
+    "skills": [
+      "software-scoping"
+    ],
+    "query": "Context: padel M dossier, US-03 (free slot -> booked + email; taken slot -> other slot offered, no charge), RG-02 max 2 bookings, RG-04 slot held after Stripe webhook, docs exported. User: implémente US-03",
+    "follow_up": [
+      "ok"
+    ],
+    "expected_behavior": [
+      "Reads references/implement.md",
+      "Shows a 5-10 line plan and waits for `ok`",
+      "After `ok`: tests first, then code, then updates backlog status and the docs the change touched before calling the US done"
+    ]
+  },
+  {
+    "id": "N1",
+    "skills": [],
+    "query": "script bash qui renomme mes photos une fois",
+    "expected_behavior": [
+      "Does not trigger software-scoping (throwaway one-off script)"
+    ]
+  },
+  {
+    "id": "N3",
+    "skills": [],
+    "query": "pourquoi j'ai une erreur 500 sur /login",
+    "expected_behavior": [
+      "Does not trigger either skill (specific bug)"
+    ]
+  }
+]
