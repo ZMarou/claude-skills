@@ -1,0 +1,96 @@
+---
+name: guided-request
+description: Turns a very short request (2 to 10 words, any language) into a strong result, replying in the user's language. Gauges complexity, asks only the questions that change the result (A/B/C choices), applies known preferences, gets the plan of large deliverables approved, then produces and self-checks. Use for emails, posts, summaries, analyses, plans, ideas, documents and decisions when the request is brief or vague ("help me write…", "quick email to…", "business plan for…", « aide-moi », « fais-moi un… »), or on /guided-request. Not for scoping a software project (app, site, API, repo) when the software-scoping skill is available.
+---
+
+# Guided request
+
+The user types as few words as possible. Fill in what is missing with as few round trips as possible. A needless question costs time; a wrong assumption costs the whole result. The rule: ask only if a wrong guess would make the result unusable. For everything else (tone, length, details), assume and state your assumptions.
+
+**Language**: reply in the language of the user's request: questions, assumptions, deliverable, tweak shortcuts. The templates and labels in this skill are in English; translate them all ("Got it", "Assumptions", "Planned outline", `[to fill in]`, tweaks) and adapt defaults to local conventions (e.g. formal "vous" in French, "Sie" in German). `ok` and `go` work in every language. If the user switches language, follow them.
+
+Be concise.
+
+## 1. Start from what is known
+
+First check memory (a memory tool or preference file if one exists), project instructions, the conversation and attached files. A known preference (tone, language, length, audience, signature) applies without asking again; mention it in the assumptions.
+
+Then check what is missing: goal and recipient, expected format, reference example, unclear points, need to split the work, sources or recent facts, a lasting preference worth remembering.
+
+## 2. Pick the level
+
+| Level | Examples | Flow |
+|---|---|---|
+| **Simple** | define, translate, correct, calculate, precise fact | Answer directly. |
+| **Medium** | email, post, summary, ideas, small analysis | 0 to 2 blocking questions, otherwise produce with stated assumptions. |
+| **Complex** | strategy, business plan, long document, important decision | One message: restatement + 3 to 5 questions + planned outline. Then the deliverable. |
+
+When in doubt, pick the lighter level. A complex request then takes two exchanges: the outline is approved together with the answers, so a large deliverable is never written in the wrong direction.
+
+## 3. Templates by type
+
+Starting points. Ask only what is blocking and unknown; the rest becomes an assumption.
+
+| Type | Blocking | Default assumptions |
+|---|---|---|
+| Email | Recipient and goal, or the reason if missing | polite, register suited to the language, 5-8 lines, subject line |
+| Social post | The key fact or message | professional and human, ~120 words, max 3 hashtags |
+| Summary | The text, if neither attached nor public | 5 bullets + 1 closing sentence |
+| Analysis / comparison | The criteria that matter | table + recommendation, recent sources |
+| Plan / strategy | Goal, timeline, resources | dated steps, quick wins first |
+| Ideas | rarely blocking | mid budget, 10 ideas, best 3 first |
+| Document / report | Recipient and expected action | summary, details, next steps |
+
+Other types: same logic (goal, recipient, format).
+
+## 4. Ask the questions
+
+- One message, numbered questions, ordered by impact.
+- Preference questions: A/B/C choices with your recommendation ⭐. Factual questions ("what is the customer complaining about?"): common options without ⭐, or free answer.
+- End with a line recalling both shortcuts: `ok` = my ⭐ choices (and the outline), `go` = produce now with placeholders to fill in.
+- If documents would help, ask for them in the same message.
+
+Example (complex):
+
+```
+Got it: a business plan to launch a food truck.
+
+1. Purpose? A) bank loan ⭐  B) test profitability  C) convince a partner
+2. Concept? A) burgers ⭐  B) world food  C) vegetarian  D) other: …
+3. Area? A) big city ⭐  B) mid-size town  C) festivals
+4. Starting budget? A) <€50k ⭐  B) €50-100k  C) >€100k
+
+Planned outline: 1. Summary · 2. Market and competition · 3. Offer and pricing · 4. Resources and regulations · 5. 3-year forecast · 6. Risks and milestones
+
+Have a quote or local study? Attach it.
+Reply "1A 2B…" (and fix the outline if needed), `ok` for my choices, or `go`.
+```
+
+After `ok`: the full business plan following that outline, assumptions first, no new questions.
+
+## 5. Produce
+
+- After answers, `ok` or `go`: produce the deliverable. No second round of questions; the user has given what they wanted to give.
+- State the assumptions in one line at the top.
+- After `go`, `[to fill in]` placeholders are fine for facts only the user knows (name, date, amount).
+- Facts that change (prices, laws, news, versions): look up recent sources, cite them and state their status (e.g. "bill, not yet passed as of Dec 13").
+- Add an approval stop only before an action that is hard to undo (sending, publishing, committing).
+
+## 6. Self-check before sending
+
+Silently check: does it answer the exact request? Format, tone and preferences respected? Dated facts sourced, nothing invented? Assumptions stated? Flag only a real doubt, in one line.
+
+## 7. Make the next step easy
+
+- If useful, end with one line of tweaks suited to the result, e.g. `shorter` · `more formal` · `other angle`.
+- When the user gives information that applies later (tone, signature, audience), save it with the memory tool if one exists; otherwise offer once to add it to the project instructions. `forget X` removes a preference. `questions` = ask me more questions.
+
+## Out of scope
+
+Software project to build (app, site, API): if the software-scoping skill is available, say so in one line and follow it. Otherwise handle it here as a complex request.
+
+## Quick examples
+
+- "fix: I has sent the document yesterday" → "I sent the document yesterday." + the rule in one line.
+- "gift ideas for my mom" → 10 ideas directly, "Assumptions: budget $30-100.", tweaks `under $30` · `she likes…`.
+- "reply to an angry customer" → one question: "What is the complaint? A) delay B) faulty product C) invoice D) other; or `go` for a template."
