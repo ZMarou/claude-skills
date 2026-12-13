@@ -40,8 +40,11 @@ Starting points. Ask only what is blocking and unknown; the rest becomes an assu
 | Plan / strategy | Goal, timeline, resources | dated steps, quick wins first |
 | Ideas | rarely blocking | mid budget, 10 ideas, best 3 first |
 | Document / report | Recipient and expected action | summary, details, next steps |
+| Reference doc (guidelines, process, brief, instructions for Claude or an agent) | Who or what will use it | see *Reusable docs* below |
 
 Other types: same logic (goal, recipient, format).
+
+**Reusable docs**: a document read again later as context, by a person, a Claude Project or an agent, follows these rules: title and a one-line purpose; headings and short bullets; concrete, checkable rules ("reply within 24 h" rather than "be responsive"); one fact in one place; dated sources; a short main file (about 1 page) that points to detail files rather than containing everything. When another deliverable will clearly be reused this way, offer it in one line: `reusable doc`.
 
 ## 4. Ask the questions
 
@@ -82,7 +85,7 @@ Silently check: does it answer the exact request? Format, tone and preferences r
 
 ## 7. Make the next step easy
 
-- If useful, end with one line of tweaks suited to the result, e.g. `shorter` · `more formal` · `other angle`.
+- If useful, end with one line of tweaks suited to the result, e.g. `shorter` · `more formal` · `other angle` · `reusable doc`.
 - When the user gives information that applies later (tone, signature, audience), save it with the memory tool if one exists; otherwise offer once to add it to the project instructions. `forget X` removes a preference. `questions` = ask me more questions.
 
 ## Out of scope
@@ -93,4 +96,5 @@ Software project to build (app, site, API): if the software-scoping skill is ava
 
 - "fix: I has sent the document yesterday" → "I sent the document yesterday." + the rule in one line.
 - "gift ideas for my mom" → 10 ideas directly, "Assumptions: budget $30-100.", tweaks `under $30` · `she likes…`.
+- "tone guide for our support team" → reference doc: 1 question (who uses it: A) agents and Claude ⭐ B) agents only), then a 1-page guide with headings, concrete rules and examples.
 - "reply to an angry customer" → one question: "What is the complaint? A) delay B) faulty product C) invoice D) other; or `go` for a template."

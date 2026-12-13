@@ -14,10 +14,18 @@ Short prompts give vague results; long prompts take time to write. These skills 
 
 Each skill is self-contained in its own folder with a `SKILL.md` file containing the instructions and metadata that Claude uses.
 
-- [`software-scoping`](./skills/software-scoping): scopes, designs, extends, migrates or audits a software project (app, API, SaaS, bot, long-lived script). Produces a 3-phase dossier covering 24 items (functional, technical with test strategy, detailed design), exports it to `CLAUDE.md`, a backlog and a repo skeleton, then implements user stories test-first. Includes evolution and audit modes with `file:line` evidence.
-- [`guided-request`](./skills/guided-request): handles everyday deliverables (emails, posts, summaries, analyses, plans, documents, decisions). Gauges complexity, asks only blocking questions, applies known preferences, gets the outline of large deliverables approved, then produces and self-checks.
+- [`software-scoping`](./skills/software-scoping): scopes, designs, extends, migrates or audits a software project (app, API, SaaS, bot, long-lived script). Produces a 3-phase dossier covering 24 items (functional, technical with test strategy, detailed design), exports it with agent-ready docs and a repo skeleton, then implements user stories test-first. Includes evolution and audit modes with `file:line` evidence.
+- [`guided-request`](./skills/guided-request): handles everyday deliverables (emails, posts, summaries, analyses, plans, documents, decisions). Gauges complexity, asks only blocking questions, applies known preferences, gets the outline of large deliverables approved, then produces and self-checks. Reference documents meant to be reused as context (guidelines, processes, instructions for an agent) get a structured, reusable format.
 
-The two skills hand off to each other: a software request in `guided-request` goes to `software-scoping`, and vice versa.
+## Docs as agent context
+
+Each coding-agent session starts with an empty context, so the project's docs are its memory. `software-scoping` writes and maintains them following the [Claude Code memory guidance](https://code.claude.com/docs/en/memory) and Anthropic's [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) principles:
+
+- **Concise root `CLAUDE.md`** (under 200 lines): commands, code map, conventions, definition of done, and a *Docs* section that says which file to read when.
+- **Per-folder `CLAUDE.md`** (M-L projects): local rules, loaded only when the agent works in that folder; optional path-scoped `.claude/rules/`.
+- **Progressive disclosure**: details live in `docs/` (architecture, business rules, API, testing, runbook, ADRs, backlog), one fact in one place.
+- **Living docs**: "docs updated" is part of the definition of done for every user story.
+- **Audit**: checks that docs exist, stay short, point to real files and commands, and match the code.
 
 ## Disclaimer
 
@@ -40,13 +48,17 @@ Then install the skills:
 /plugin install guided-skills@zmarou-skills
 ```
 
-Alternatively, copy the skill folders into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
+Alternatively, copy the skill folders into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
+```
+git clone https://github.com/zmarou/claude-skills
+cp -r claude-skills/skills/* ~/.claude/skills/
+```
 
 After installing, the skills trigger automatically from your request, for example "build a booking app for my padel club" or "audit my repo". You can also call them explicitly with `/software-scoping` and `/guided-request`.
 
 ## Claude.ai
 
-Zip a skill folder (e.g. `skills/software-scoping`) and upload it by following the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+Zip each skill folder (e.g. `skills/software-scoping`) and upload it by following the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
 
 ## Claude API
 
@@ -59,8 +71,12 @@ You can upload custom skills via the Claude API. See the [Skills API Quickstart]
 → 4 A/B/C questions, functional phase, approve with `ok`,
   then technical and design phases, ending with `Coverage: 24/24`.
 
+> export
+→ CLAUDE.md (short, with a Docs section), docs/ (architecture, business rules,
+  API, testing, runbook, backlog, ADRs), repo skeleton.
+
 > audit my repo
-→ 24-item table with `file:line` evidence, top 5 actions.
+→ 24-item table with `file:line` evidence (including stale or broken agent docs), top 5 actions.
 
 > reply to an angry customer
 → 1 question (the complaint), or `go` for a template right away.
