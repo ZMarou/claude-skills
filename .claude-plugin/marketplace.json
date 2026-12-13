@@ -1,0 +1,22 @@
+{
+  "name": "zmarou-skills",
+  "owner": {
+    "name": "Marouane Z."
+  },
+  "metadata": {
+    "description": "Agent Skills that turn short requests into structured deliverables",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "guided-skills",
+      "description": "Software project scoping and guided requests: few questions, sensible defaults, self-checked output, in the user's language",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/software-scoping",
+        "./skills/guided-request"
+      ]
+    }
+  ]
+}

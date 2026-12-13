@@ -1,53 +1,58 @@
-# claude-skills
+> **Note:** This repository contains community skills for Claude. For information about the Agent Skills standard, see [agentskills.io](https://agentskills.io).
 
-Two [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for Claude that turn a few-word request into a usable deliverable, with as few questions as possible.
+# Skills
+Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. The skills in this repository focus on one problem: turning a short, vague request into a structured, reliable deliverable, with as few questions as possible.
 
-## Why
+For more information, check out:
+- [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)
+- [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+- [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
 
-Short prompts give vague results; long prompts take time to write. These skills sit in between: Claude asks only the questions that would change the result (as quick A/B/C choices), states sensible defaults for everything else, and checks its own output before delivering. They work in any language: the skills are written in English and reply in the language of the request.
+# About This Repository
 
-## The skills
+Short prompts give vague results; long prompts take time to write. These skills sit in between: Claude asks only the questions that would change the result (as quick A/B/C choices), states sensible defaults for everything else, and checks its own output before delivering. The skills are written in English and reply in the language of the request.
 
-### [`software-scoping`](software-scoping/SKILL.md)
+Each skill is self-contained in its own folder with a `SKILL.md` file containing the instructions and metadata that Claude uses.
 
-A tech lead in a skill, for creating, extending, migrating or auditing a software project (app, API, SaaS, bot, long-lived script).
-
-- 0 to 5 A/B/C questions, depth scaled to project size (S / M / L).
-- A 3-phase dossier covering 24 items: functional (user stories, business rules), technical (architecture, security, CI/CD, test strategy, costs) and detailed design (domain model, API contracts, sequence diagrams).
-- Export to `CLAUDE.md`, backlog and repo skeleton, then test-first implementation story by story.
-- Evolution and audit modes for existing codebases, with `file:line` evidence.
-
-### [`guided-request`](guided-request/SKILL.md)
-
-For everyday deliverables: emails, posts, summaries, analyses, plans, documents, decisions.
-
-- Gauges complexity: simple requests are answered directly, complex ones get one round of questions plus an outline to approve.
-- Applies known preferences (tone, length, audience) without asking again.
-- Uses recent sources for facts that change, and self-checks before sending.
+- [`software-scoping`](./skills/software-scoping): scopes, designs, extends, migrates or audits a software project (app, API, SaaS, bot, long-lived script). Produces a 3-phase dossier covering 24 items (functional, technical with test strategy, detailed design), exports it to `CLAUDE.md`, a backlog and a repo skeleton, then implements user stories test-first. Includes evolution and audit modes with `file:line` evidence.
+- [`guided-request`](./skills/guided-request): handles everyday deliverables (emails, posts, summaries, analyses, plans, documents, decisions). Gauges complexity, asks only blocking questions, applies known preferences, gets the outline of large deliverables approved, then produces and self-checks.
 
 The two skills hand off to each other: a software request in `guided-request` goes to `software-scoping`, and vice versa.
 
-## Who it's for
+## Disclaimer
 
-Developers, freelancers and product people who use Claude daily and want structured, reliable output from short requests.
+**These skills are provided as-is.** Behavior may vary between Claude models and surfaces. Always review the output before relying on it for critical tasks.
 
-## Installation
+# Skill Sets
+- [./skills](./skills): the `software-scoping` and `guided-request` skills
+- [./.claude-plugin](./.claude-plugin): Claude Code plugin marketplace definition
 
-**Claude Code**
+# Try in Claude Code, Claude.ai, and the API
 
-```bash
-git clone https://github.com/zmarou/claude-skills.git
-mkdir -p ~/.claude/skills
-cp -r claude-skills/software-scoping claude-skills/guided-request ~/.claude/skills/
+## Claude Code
+You can register this repository as a Claude Code Plugin marketplace by running the following command in Claude Code:
+```
+/plugin marketplace add zmarou/claude-skills
 ```
 
-For a single project, copy the folders into `.claude/skills/` at the repo root.
+Then install the skills:
+```
+/plugin install guided-skills@zmarou-skills
+```
 
-**Claude.ai / Claude app**: zip a skill folder (e.g. `software-scoping/`) and upload it in *Settings → Capabilities → Skills*.
+Alternatively, copy the skill folders into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project).
 
-## Usage
+After installing, the skills trigger automatically from your request, for example "build a booking app for my padel club" or "audit my repo". You can also call them explicitly with `/software-scoping` and `/guided-request`.
 
-Skills trigger automatically from the request, or explicitly with `/software-scoping` and `/guided-request`.
+## Claude.ai
+
+Zip a skill folder (e.g. `skills/software-scoping`) and upload it by following the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+
+## Claude API
+
+You can upload custom skills via the Claude API. See the [Skills API Quickstart](https://docs.claude.com/en/api/skills-guide#creating-a-skill) for more.
+
+# Usage
 
 ```text
 > build a booking app for my padel club
@@ -61,8 +66,8 @@ Skills trigger automatically from the request, or explicitly with `/software-sco
 → 1 question (the complaint), or `go` for a template right away.
 ```
 
-Shortcuts: `ok` = accept the recommended choices ⭐, `go` = produce right away without questions.
+Shortcuts: `ok` accepts the recommended choices ⭐, `go` produces right away without questions.
 
-## License
+# License
 
 [MIT](LICENSE)
