@@ -14,7 +14,7 @@ On an existing repo, first check the current docs and say what is wrong, with `f
 Produce the files, or else code blocks with their path:
 
 - **Agent docs** (see *Agent docs* below): root `CLAUDE.md`, per-folder `CLAUDE.md` for M-L, `docs/`.
-- **`docs/backlog.md`**: one section per US (story, criteria, linked BRs, estimate, epic, MVP, status). With a GitHub, Linear or Jira connector and the user's approval, create one issue per US.
+- **`docs/backlog.md`**: iterations with their goal, then one section per US (story, criteria, linked BRs, estimate, epic, iteration, status: to do / in progress / done / to redo). With a GitHub, Linear or Jira connector and the user's approval, create one issue per US.
 - **Skeleton**: tree from item 22, configs (packages, linter, tests), one passing test, `.gitignore` (with `CLAUDE.local.md`), `.env.example` without values, CI pipeline from item 13.
 
 End with the start command (e.g. `npm i && npm test`).
@@ -35,7 +35,7 @@ docs/
   testing.md               item 16: how and what to test
   runbook.md               items 13-15: deploy, rollback, go-live, alerts
   adr/NNN-title.md         one structural decision each (L, or M when useful)
-  backlog.md               US and their status
+  backlog.md               iterations, US and their status
 ```
 
 - **Root CLAUDE.md**: 2-line vision, stack, exact commands (install, dev, test, lint, deploy), code map, conventions, definition of done, then a *Docs* section with one line per file: path + when to read it ("before touching billing: `docs/business-rules.md`").
